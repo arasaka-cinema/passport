@@ -44,7 +44,7 @@ export class PassportService {
 
 		const expectedMac = this.computeHmac(this.SECRET_KEY, serialized)
 
-		if (!constantTimeEqual(expectedMac, token))
+		if (!constantTimeEqual(expectedMac, mac))
 			return { valid: false, reason: 'Invalid token signature' }
 
 		const expNumber = Number(base64UrlDecode(expPart))
